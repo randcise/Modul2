@@ -1,0 +1,31 @@
+Create a production-ready, highly optimized multi-stage Dockerfile for a Node.js Express application.
+
+Requirements:
+
+Use a lightweight base image (e.g., node:alpine or node:slim).
+
+Implement separate build and production stages to minimize final image size.
+
+Leverage Docker layer caching by copying package.json before the rest of the source code.
+
+Production image must contain only production dependencies (npm ci --only=production).
+
+Run the container as a least-privileged, non-root user (e.g., the default node user).
+
+Expose port 3000 and include a HEALTHCHECK instruction.
+
+Also generate:
+
+A docker-compose.yml file configuring both the Node.js app and a PostgreSQL database (include persistent volumes for DB data and basic environment variables).
+
+A comprehensive .dockerignore file.
+
+Коментар щодо змін:
+
+Використано команду npm install --omit=dev, щоб встановити виключно production-залежності та суттєво зменшити розмір фінального образу.
+
+Для підвищення безпеки контейнер тепер запускається від імені непривілейованого (non-root) користувача appuser.
+
+У docker-compose.yml додано volume для PostgreSQL, що гарантує збереження даних бази при перезапусках контейнера.
+
+Оновлено файл .dockerignore: виключено файл .env (для запобігання витоку секретів) та директорію coverage (щоб не засмічувати контекст збірки).

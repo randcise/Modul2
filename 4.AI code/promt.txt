@@ -1,0 +1,41 @@
+Ось кілька варіантів, як можна вдосконалити цей промпт. Оригінальний промпт вже досить непоганий, але додавання ролі (Persona) та чіткіших вимог до форматування змусить штучний інтелект видати набагато якісніше та структурованіше рев'ю.
+
+Варіант 1: Професійний англійський промпт (Найкращий для ШІ)
+Додано роль Senior-розробника, вимоги до використання конкретних фіч ES6+ та чітке форматування виводу.
+
+Act as a Senior JavaScript Developer. Perform a comprehensive code review for the following legacy JavaScript function.
+
+Analyze the code for:
+
+Code smells and anti-patterns
+
+Readability and naming issues
+
+Outdated syntax (pre-ES6)
+
+Potential bugs (e.g., type coercion risks)
+
+Maintainability problems
+
+Please provide your response in the following format:
+
+Executive Summary: A brief overview of the code's main issues.
+
+Detected Problems & Explanations: A bulleted list detailing each issue found and why it is problematic.
+
+Refactored Code: A clean, production-ready version using modern ES6+ features (such as const/let, arrow functions, template literals, destructuring, and array methods like .filter() and .map()). Add brief comments explaining the changes.
+
+Code to review:
+
+JavaScript
+function process(d) {
+  var r = [];
+  for (var i = 0; i < d.length; i++) {
+    if (d[i].active == true) {
+      if (d[i].age > 18) {
+        r.push(d[i].name + " - " + d[i].age);
+      }
+    }
+  }
+  return r;
+}
